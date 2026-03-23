@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HealthTick App</title>
+
+<style>
+:root {
+    --pink1: #ff4d88;
+    --pink2: #ff99bb;
+    --bg: #fff;
+    --card: #ffffff;
+    --text: #333;
+}
+
+body.dark {
+    --bg: #121212;
+    --card: #1e1e1e;
+    --text: #fff;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+}
+
+/* APP CONTAINER */
+.app {
+    width: 360px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+/* HEADER */
+.header {
+    padding: 15px;
+    background: linear-gradient(45deg, var(--pink1), var(--pink2));
+    color: white;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+
+.sub {
+    font-size: 12px;
+}
+
+/* CONTENT */
+.content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+}
+
+/* CARD */
+.card {
+    background: var(--card);
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.03);
+}
+
+/* NAV */
+.nav {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px;
+    background: var(--card);
+}
+
+.nav button {
+    border: none;
+    background: none;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* MODAL */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    width: 80%;
+    max-width: 300px;
+    text-align: center;
+    animation: popUp 0.3s ease;
+}
+
+body.dark .modal-content {
+    background: #1e1e1e;
+    color: white;
+}
+
+.close {
+    margin-top: 15px;
+    background: var(--pink1);
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* ANIMATION */
+@keyframes popUp {
+    from {transform: scale(0.7);}
+    to {transform: scale(1);}
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <div class="header">
+        <h2>💗 HealthTick</h2>
+        <div class="sub">Tick off your health to-dos</div>
+    </div>
+
+    <div class="content">
+
+        <!-- HOME -->
+        <div id="home">
+            <div class="card">
+                HealthTick helps manage daily health tasks efficiently and improves patient care.
+            </div>
+        </div>
+
+        <!-- FEATURES -->
+        <div id="features" style="display:none;">
+            <div class="card" onclick="openModal('Reminds you of medications and health tasks.')">
+                📌 Task Reminders
+            </div>
+            <div class="card" onclick="openModal('Track your daily progress easily.')">
+                📊 Progress Tracking
+            </div>
+            <div class="card" onclick="openModal('Automates repeated daily routines.')">
+                🔁 Recurring Tasks
+            </div>
+        </div>
+
+        <!-- BENEFITS -->
+        <div id="benefits" style="display:none;">
+            <div class="card" onclick="openModal('Prevents missed tasks and improves patient safety.')">
+                ✅ Patient Safety
+            </div>
+            <div class="card" onclick="openModal('Helps students manage schedules effectively.')">
+                🎓 Productivity
+            </div>
+            <div class="card" onclick="openModal('Improves nursing workflow efficiency.')">
+                👩‍⚕️ Efficiency
+            </div>
+        </div>
+
+    </div>
+
+    <!-- NAV -->
+    <div class="nav">
+        <button onclick="switchScreen('home')">🏠</button>
+        <button onclick="switchScreen('features')">✨</button>
+        <button onclick="switchScreen('benefits')">🌟</button>
+        <button onclick="toggleTheme()">🌗</button>
+    </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <p id="modalText"></p>
+        <button class="close" onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+<audio id="clickSound">
+    <source src="https://www.soundjay.com/buttons/sounds/button-16.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function switchScreen(screen) {
+    document.getElementById("home").style.display = "none";
+    document.getElementById("features").style.display = "none";
+    document.getElementById("benefits").style.display = "none";
+
+    document.getElementById(screen).style.display = "block";
+}
+
+function toggleTheme() {
+    document.body.classList.toggle("dark");
+}
+
+function openModal(text) {
+    document.getElementById("modalText").innerText = text;
+    document.getElementById("modal").style.display = "flex";
+    playClick();
+}
+
+function closeModal() {
+    document
